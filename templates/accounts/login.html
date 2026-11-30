@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <link rel="stylesheet" href="{% static 'CSS/accounts/login.css' %}">
+</head>
+<body>
+    <ul class="theme-picker">
+        <li data-theme="barney" class="barney"></li>
+        <li data-theme="firewatch" class="firewatch"></li>
+        <li data-theme="citrus" class="citrus"></li>
+        <li data-theme="marsh" class="marsh"></li>
+        <li data-theme="frost" class="frost"></li>
+        <li data-theme="slate" class="slate"></li>
+        <li data-theme="candy" class="candy"></li>
+    </ul>
+    <form method="post" class="form">
+        <h1>Welcome Back</h1>
+        <p>Enter your credentials to continue.</p>
+
+        {% csrf_token %}
+        <div class="input-wrapper">
+            {{ form.username }}
+            <i class="bx bxs-user-circle"></i>
+        </div>
+
+        <div class="input-wrapper">
+            {{ form.password }}
+            <i class="bx bx-key"></i>
+        </div>
+
+        <div class="button-wrapper">
+            <button type="submit">
+            Sign In
+            <i class="bx bx-right-arrow-alt"></i>
+            </button>
+        </div>
+    </form>
+
+    <script src="{% static 'JS/accounts.js' %}"></script>
+</body>
+</html>

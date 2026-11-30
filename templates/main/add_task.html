@@ -1,0 +1,38 @@
+{% load static %}
+{% load tz %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Task</title>
+    <link rel="stylesheet" href="{% static 'CSS/main.css' %}">
+</head>
+<body>
+    <div class="todo-container">
+        <h1> Add Task </h1>
+
+        <form method="post" class="todo-input">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">Add Task</button>
+        </form>
+
+         {% for task in tasks %}
+            <ul class="todo-list">
+                <li>
+                    {{ task.body }} created on {{ task.created|localtime|date:"d M Y, h:i A" }}
+                    <form action="{% url 'delete_todo' task.id %}" method="post">
+                        {% csrf_token %}
+                        <button class="delete-btn">Delete</button>
+                    </form>    
+                </li>
+            </ul>
+            {% empty %}
+            <p>No todo items available.</p>
+         {% endfor %}
+         
+    </div>
+</body>
+</html>
