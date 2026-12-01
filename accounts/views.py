@@ -13,7 +13,7 @@ def login_view(request):
 
             if user is not None:
                 login(request, user)
-                return redirect('view_task')
+                return redirect('add_task')
             else:
                 return HttpResponse("Invalid Credentials")
     else:
